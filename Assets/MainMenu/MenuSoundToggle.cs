@@ -9,6 +9,7 @@ public sealed class MenuSoundToggle : MonoBehaviour
     [SerializeField] private Image icon;
     [SerializeField] private Sprite soundOn;
     [SerializeField] private Sprite soundOff;
+    [SerializeField] private Color mutedTint = new Color(0.48f, 0.48f, 0.48f, 1f);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void RestoreMasterVolume()
@@ -37,6 +38,9 @@ public sealed class MenuSoundToggle : MonoBehaviour
 
     private void UpdateIcon(bool muted)
     {
-        icon.sprite = muted ? soundOff : soundOn;
+        if (soundOn != null)
+            icon.sprite = muted && soundOff != null ? soundOff : soundOn;
+
+        icon.color = muted && soundOff == null ? mutedTint : Color.white;
     }
 }
